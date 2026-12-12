@@ -1,0 +1,15 @@
+Print the values of a TOML file as shell variable assignments.
+
+Usage:
+  toml2sh [OPTION...] FILE PREFIX
+
+  -e, --export   Add 'export ' in front of every line.
+      --version  Print version string and exit.
+  -h, --help     Print this help message and exit.
+
+Variable names are PREFIX, '_', then the key path:
+CONF gives CONF_SERVER_HOST.
+
+A shell script reads FILE with:
+  SETTINGS=$(toml2sh FILE PREFIX) || exit 1
+  eval "${SETTINGS}"

@@ -1,0 +1,5 @@
+bare-key = 1
+"quoted key" = 2
+"caf\u00e9" = 3
+site."google.com" = 4
+UPPER = 5

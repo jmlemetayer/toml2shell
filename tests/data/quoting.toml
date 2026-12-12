@@ -1,0 +1,9 @@
+single = "it's"
+double = "say \"hi\""
+dollar = "$HOME ${PATH} $(id)"
+backtick = "`id`"
+backslash = 'C:\path\n'
+newline = "line 1\nline 2"
+trailing_newline = "end\n"
+empty = ""
+mixed = '''it's $x `y` \z'''

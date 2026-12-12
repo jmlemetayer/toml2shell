@@ -1,0 +1,7 @@
+a--b = 1
+_x = 2
+"" = 3
+trailing- = 4
+
+[nested-."".-key]
+value = 5

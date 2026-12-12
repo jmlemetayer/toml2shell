@@ -20,4 +20,12 @@ EXTRA_DIST = \
 	LICENSE.md \
 	README.md \
 	third-party/tomlc17/LICENSE \
-	third-party/tomlc17/README.md
+	third-party/tomlc17/README.md \
+	tests/run.sh \
+	tests/data
+
+TESTS = tests/run.sh
+AM_TESTS_ENVIRONMENT = \
+	TOML2SH='${abs_builddir}/toml2sh'; \
+	TOML2SH_VERSION='${PACKAGE_VERSION}'; \
+	export TOML2SH TOML2SH_VERSION;

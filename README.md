@@ -160,6 +160,17 @@ The TOML parser is [tomlc17](https://github.com/cktan/tomlc17), by CK Tan, under
 the MIT license. Its two files are copied in `third-party/tomlc17`, so the
 build needs nothing else.
 
+## Tests
+
+`make check` runs `tests/run.sh`, a POSIX sh test suite. Each test runs
+`toml2sh` on a file of `tests/data` and compares its stdout or stderr with the
+matching `.out` or `.err` file. The output of every successful test must also
+be accepted by `eval` in sh, and the values with quotes, `$`, backticks,
+backslashes and newlines are read back through `eval`.
+
+`make distcheck` runs the same tests on a build from the release archive, as
+the CI does.
+
 ## Development
 
 Formatting and static analysis run through [prek](https://github.com/j178/prek)
