@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc:
+          - gcc
+          - clang
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install autotools
+        run: sudo apt-get update && sudo apt-get install --yes autoconf automake
+      - name: Configure
+        run: autoreconf -fi && ./configure
+      - name: Build, test and check the release archive
+        run: make distcheck
